@@ -1,8 +1,7 @@
 PowerfulNumbers (standalone package)
 Copyright 2026 Sky (GitHub: ChironTheCentaur)
 
-The original work in this package (PowerfulFC/, LeanClassics/, PowerfulNumbers.lean, check.py, AxiomAudit.lean,
-PlantedSorry.lean, controls/) is licensed under the Apache License, Version 2.0 (see LICENSE).
+The original work in this package (PowerfulFC/, LeanClassics/, PowerfulNumbers.lean, check.py, AxiomAudit.lean, Palomar/, AUDIT.txt, MANIFEST.sha256) is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 The statements of `asymptotic_erdos_szekeres`, `asymptotic_bateman_grosswald` and the conclusion of
 `error_term_improvement`, and the definitions `Q`, `A`, `B` and `Nat.Full` / `Nat.Powerful`
@@ -14,3 +13,5 @@ Zeta23/ is a subset of zeta-23-lean, Copyright 2026 Anthropic, PBC, licensed und
 (LICENSE.zeta23, NOTICE.zeta23), as ported to Lean v4.35.0 / Mathlib 56a005855ea1. It is not relicensed.
 
 Mathlib and the Lean toolchain packages are fetched at build time and are not included.
+
+Historical note: pre-Palomar negative-control files (PlantedSorry.lean and controls/) existed only at commit 467faf0ee9 and are not included in this revision.

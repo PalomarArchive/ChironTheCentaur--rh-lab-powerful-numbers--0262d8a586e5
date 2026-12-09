@@ -23,7 +23,7 @@ This statement, `Q`, `A`, `B`, the `open` line, and `Nat.Full` / `Nat.Powerful` 
 google-deepmind/formal-conjectures (`FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean` and
 `FormalConjecturesForMathlib/Data/Nat/Full.lean`, commit `ea8e3e19`, where the proof is `sorry`). formal-conjectures
 is on another Lean toolchain and cannot be imported, so the statement is checked by text
-(`controls/powerful_fc_fidelity.py`). No hypothesis: no RH, no GRH.
+(`Palomar/comparator.json` (historically `powerful_fc_fidelity.py` at commit `467faf0ee9`)). No hypothesis: no RH, no GRH.
 
 Proof (about 400 lines, `PowerfulFC/`): every powerful n is uniquely a²b³ with b squarefree, so
 Q(x) = Σ_{b ≤ x^{1/3}, b squarefree} ⌊√(x/b³)⌋; replacing each floor by √x/b^{3/2} costs at most x^{1/3}+1, the tail
@@ -88,28 +88,28 @@ ported to Lean v4.35.0, used only by the RH chain (Mertens bound). Only Mathlib 
 
 ## Verify it
 
+At this submitted revision:
+
 ```
 python3 check.py
 ```
 
-It runs `lake exe cache get` and `lake build` (every module), then:
+It verifies every file listed in `MANIFEST.sha256` against the shipped bytes, runs `lake exe cache get` and
+`lake build` (every module in the build closure), and runs `lake env lean AxiomAudit.lean`:
 
-* `AxiomAudit.lean`: 137 `#print axioms` lines. PASS needs every one to report only standard axioms, and the
-  set of reported names to equal the set listed.
-* `PlantedSorry.lean`: a planted `sorry` that the audit must report as `sorryAx`, so the audit is shown able to fail.
-* `controls/PowerfulFCPlant.lean`: 21 false variants (wrong exponents and constants across the three chains) that must fail
-  at exactly the expected lines, beside true statements, which must be accepted.
-* `MANIFEST.sha256`: every checked file hashes to the shipped bytes.
+* `AxiomAudit.lean`: 137 `#print axioms` lines matching `AUDIT.txt`. PASS requires every listed declaration to
+  report only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and the set of reported names to equal
+  the set listed.
+* `MANIFEST.sha256`: every shipped Lean source, audit, Palomar packaging, and Lake manifest/toolchain file hashes
+  to the committed bytes.
 
-It writes `CHECK_RESULT.json` and exits 0 only on PASS.
+It writes `CHECK_RESULT.json` and exits 0 only on PASS. On Windows, clone with `git clone -c core.autocrlf=false`
+(or rely on `.gitattributes`) so line endings match `MANIFEST.sha256`.
 
-On Windows, clone with `git clone -c core.autocrlf=false ...` when checking a pinned older commit; `main` carries a
-.gitattributes that keeps exact bytes.
+### Historical negative-control & statement-fidelity checks
 
-Statement fidelity against formal-conjectures itself (needs a clone of it):
-
-```
-git clone https://github.com/google-deepmind/formal-conjectures FC
-git -C FC checkout ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8
-python3 -I controls/powerful_fc_fidelity.py FC --self-test
-```
+The earlier planted-`sorry` test (`PlantedSorry.lean`), negative-control mutation suite (`controls/`), and standalone
+fidelity script were executed at the historical pre-Palomar standalone commit `467faf0ee9` of this repository. Those
+intentionally failing Lean control files were removed when packaging this repository for Palomar Registry so the
+submitted tree contains no planted `sorry` or broken control modules; in this revision, statement comparison against
+the challenge declarations is mechanically checked via `Palomar/comparator.json` and `Palomar/Challenge.lean`.
